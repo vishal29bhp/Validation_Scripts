@@ -1,0 +1,240 @@
+{
+ "hamiltonian_terms": {
+  "II": -1.052373245772859,
+  "ZI": 0.39793742484318045,
+  "IZ": -0.39793742484318045,
+  "ZZ": -0.01128010425623538,
+  "XX": 0.18093119978423156
+ },
+ "exact_ground_energy": -1.8572750302023797,
+ "theta_opt": 3.3652740505253864,
+ "ansatz_min_energy": -1.857275021693286,
+ "jobs": [
+  {
+   "name": "K0_bitorder",
+   "group": "K",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "expected_ascending": "10",
+   "file": "circuits/K0_bitorder.qasm"
+  },
+  {
+   "name": "Q1_chsh_a0_b45",
+   "group": "CHSH",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "a_deg": 0,
+   "b_deg": 45,
+   "sign": 1,
+   "file": "circuits/Q1_chsh_a0_b45.qasm"
+  },
+  {
+   "name": "Q1_chsh_a0_bm45",
+   "group": "CHSH",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "a_deg": 0,
+   "b_deg": -45,
+   "sign": 1,
+   "file": "circuits/Q1_chsh_a0_bm45.qasm"
+  },
+  {
+   "name": "Q1_chsh_a90_b45",
+   "group": "CHSH",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "a_deg": 90,
+   "b_deg": 45,
+   "sign": 1,
+   "file": "circuits/Q1_chsh_a90_b45.qasm"
+  },
+  {
+   "name": "Q1_chsh_a90_bm45",
+   "group": "CHSH",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "a_deg": 90,
+   "b_deg": -45,
+   "sign": -1,
+   "file": "circuits/Q1_chsh_a90_bm45.qasm"
+  },
+  {
+   "name": "Q2_pauli_XX",
+   "group": "PAULI",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "pauli": "XX",
+   "file": "circuits/Q2_pauli_XX.qasm"
+  },
+  {
+   "name": "Q2_pauli_ZZ",
+   "group": "PAULI",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "pauli": "ZZ",
+   "file": "circuits/Q2_pauli_ZZ.qasm"
+  },
+  {
+   "name": "Q2_pauli_XZ",
+   "group": "PAULI",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "pauli": "XZ",
+   "file": "circuits/Q2_pauli_XZ.qasm"
+  },
+  {
+   "name": "Q2_pauli_ZX",
+   "group": "PAULI",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "pauli": "ZX",
+   "file": "circuits/Q2_pauli_ZX.qasm"
+  },
+  {
+   "name": "Q2_pauli_YY",
+   "group": "PAULI",
+   "priority": 2,
+   "shots": 100,
+   "n": 2,
+   "pauli": "YY",
+   "file": "circuits/Q2_pauli_YY.qasm"
+  },
+  {
+   "name": "Q3_cphase_1pi4",
+   "group": "CPHASE",
+   "priority": 2,
+   "shots": 100,
+   "n": 2,
+   "phase": 0.7853981633974483,
+   "file": "circuits/Q3_cphase_1pi4.qasm"
+  },
+  {
+   "name": "Q3_cphase_2pi4",
+   "group": "CPHASE",
+   "priority": 2,
+   "shots": 100,
+   "n": 2,
+   "phase": 1.5707963267948966,
+   "file": "circuits/Q3_cphase_2pi4.qasm"
+  },
+  {
+   "name": "Q3_cphase_3pi4",
+   "group": "CPHASE",
+   "priority": 2,
+   "shots": 100,
+   "n": 2,
+   "phase": 2.356194490192345,
+   "file": "circuits/Q3_cphase_3pi4.qasm"
+  },
+  {
+   "name": "V_t1_Z",
+   "group": "VQE",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "theta": 3.3652740505253864,
+   "basis": "Z",
+   "point": "t1",
+   "file": "circuits/V_t1_Z.qasm"
+  },
+  {
+   "name": "V_t1_X",
+   "group": "VQE",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "theta": 3.3652740505253864,
+   "basis": "X",
+   "point": "t1",
+   "file": "circuits/V_t1_X.qasm"
+  },
+  {
+   "name": "V_t2_Z",
+   "group": "VQE",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "theta": 1.5707963267948966,
+   "basis": "Z",
+   "point": "t2",
+   "file": "circuits/V_t2_Z.qasm"
+  },
+  {
+   "name": "V_t2_X",
+   "group": "VQE",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "theta": 1.5707963267948966,
+   "basis": "X",
+   "point": "t2",
+   "file": "circuits/V_t2_X.qasm"
+  },
+  {
+   "name": "V_t2_Y",
+   "group": "VQE",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "theta": 1.5707963267948966,
+   "basis": "Y",
+   "point": "t2",
+   "file": "circuits/V_t2_Y.qasm"
+  },
+  {
+   "name": "V_t3_Z",
+   "group": "VQE",
+   "priority": 2,
+   "shots": 100,
+   "n": 2,
+   "theta": 2.4680351886601413,
+   "basis": "Z",
+   "point": "t3",
+   "file": "circuits/V_t3_Z.qasm"
+  },
+  {
+   "name": "V_t3_X",
+   "group": "VQE",
+   "priority": 2,
+   "shots": 100,
+   "n": 2,
+   "theta": 2.4680351886601413,
+   "basis": "X",
+   "point": "t3",
+   "file": "circuits/V_t3_X.qasm"
+  },
+  {
+   "name": "V_t1_Z_rep2",
+   "group": "VQE",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "theta": 3.3652740505253864,
+   "basis": "Z",
+   "point": "t1",
+   "repeat": 2,
+   "file": "circuits/V_t1_Z_rep2.qasm"
+  },
+  {
+   "name": "V_t1_Z_rep3",
+   "group": "VQE",
+   "priority": 1,
+   "shots": 100,
+   "n": 2,
+   "theta": 3.3652740505253864,
+   "basis": "Z",
+   "point": "t1",
+   "repeat": 3,
+   "file": "circuits/V_t1_Z_rep3.qasm"
+  }
+ ]
+}

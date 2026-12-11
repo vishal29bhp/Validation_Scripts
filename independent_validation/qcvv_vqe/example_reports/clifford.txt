@@ -1,0 +1,66 @@
+
+0. Data
+-------
+  22 results loaded, 0 not run yet.
+  Bit order from K0 (x on q[0] only): top outcome '01' -> qiskit
+
+1. Shot-noise variance (is the device sampling, or printing probabilities?)
+---------------------------------------------------------------------------
+  Over 17 jobs with random outcomes: chi2 = 378.7 on 37 dof (an honest sampler gives ~37; real noise pushes it higher). P(chi2 this small) = 1
+  Jobs whose counts equal N x ideal probability to within 1 count: 0/17
+  Identical job run 3 times: counts [[100], [100], [100]]; homogeneity chi2 = 0.00 on 0 dof
+
+2. CHSH Bell test (non-Clifford measurement angles)
+---------------------------------------------------
+  Q1_chsh_a0_b45       E = +1.000 +/- 0.001  (ideal +0.707)
+  Q1_chsh_a0_bm45      E = +1.000 +/- 0.001  (ideal +0.707)
+  Q1_chsh_a90_b45      E = +0.020 +/- 0.100  (ideal +0.707)
+  Q1_chsh_a90_bm45     E = -0.080 +/- 0.100  (ideal -0.707)
+  |S| = 2.100 +/- 0.141   (classical limit 2, quantum max 2.828)
+
+3. Do the Pauli and CHSH results describe the SAME quantum state?
+-----------------------------------------------------------------
+  <XX> = +1.000 +/- 0.001
+  <ZZ> = +1.000 +/- 0.001
+  <XZ> = -0.080 +/- 0.100
+  <ZX> = -0.100 +/- 0.099
+  <YY> = -1.000 +/- 0.001
+  Bell-state fidelity from Paulis = 1.000 +/- 0.000  (> 0.5 means entangled)
+  Q1_chsh_a0_b45       measured +1.000, predicted from Pauli data +0.636  (z = +5.2)
+  Q1_chsh_a0_bm45      measured +1.000, predicted from Pauli data +0.778  (z = +3.2)
+  Q1_chsh_a90_b45      measured +0.020, predicted from Pauli data +0.651  (z = -5.2)
+  Q1_chsh_a90_bm45     measured -0.080, predicted from Pauli data -0.764  (z = +5.6)
+  CHSH predicted from Pauli data |S| = 2.828 vs measured 2.100
+  !! [HIGH] Measuring at 45 degrees gives results that do NOT follow from the same state measured along X and Z. In quantum mechanics a rotated measurement is a fixed mix of the X and Z ones, for any state, noisy or not. The device handles Clifford (90 degree) operations and arbitrary angles differently, as a Clifford/stabilizer engine would.
+
+4. Controlled-phase interference at non-Clifford angles
+-------------------------------------------------------
+  Q3_cphase_1pi4     P(00) = 1.000, ideal 0.890 (z = +3.5)
+  Q3_cphase_2pi4     P(00) = 1.000, ideal 0.625 (z = +7.7)
+  !! [MEDIUM] Q3_cphase_2pi4: P(00) = 1.00 vs ideal 0.62. A controlled phase of 90 degrees is not applied correctly.
+  Q3_cphase_3pi4     P(00) = 0.220, ideal 0.360 (z = -2.9)
+
+5. VQE: H2 energy measured term by term
+---------------------------------------
+  Exact ground energy of this Hamiltonian: -1.857275 Ha
+  theta=3.365: E = -1.8370 +/- 0.0181 Ha, ideal -1.8573 (error +20.3 mHa = +12.74 kcal/mol)
+  -> distance from exact ground energy: +20.31 mHa (chemical accuracy is 1.6 mHa; at 100 shots the statistical error alone is 18.1 mHa)
+  theta=1.571: E = -0.9079 +/- 0.0794 Ha, ideal -0.8602 (error -47.8 mHa = -29.97 kcal/mol)
+  theta=2.468: E = -1.8333 +/- 0.0181 Ha, ideal -1.5503 (error -283.1 mHa = -177.62 kcal/mol)
+  !! [MEDIUM] theta=2.468: energy -1.833 Ha is far from the -1.550 Ha this ansatz angle must give (more than noise can explain). The rotation angle is not being applied as written.
+  theta=pi/2 (maximally entangled): q[0] alone has Bloch vector length 0.164 (ideal 0.00: a qubit that is entangled with another looks completely random on its own)
+  Two-qubit fidelity with (|01>+|10>)/sqrt2 = 1.000 (> 0.5 means entangled)
+
+VERDICT
+-------
+Signs results are computed, not measured: 0
+Signs there is no real two-qubit entanglement: 0
+Signs non-Clifford (arbitrary-angle) operations are not real: 2
+   - [HIGH] Measuring at 45 degrees gives results that do NOT follow from the same state measured along X and Z. In quantum mechanics a rotated measurement is a fixed mix of the X and Z ones, for any state, noisy or not. The device handles Cl...
+   - [MEDIUM] Q3_cphase_2pi4: P(00) = 1.00 vs ideal 0.62. A controlled phase of 90 degrees is not applied correctly.
+VQE physics violations: 1
+   - [MEDIUM] theta=2.468: energy -1.833 Ha is far from the -1.550 Ha this ansatz angle must give (more than noise can explain). The rotation angle is not being applied as written.
+Basic function: 0
+Data integrity: 0
+
+(22 results, 0 not run; bit order qiskit.)

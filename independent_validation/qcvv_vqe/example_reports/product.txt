@@ -1,0 +1,64 @@
+
+0. Data
+-------
+  22 results loaded, 0 not run yet.
+  Bit order from K0 (x on q[0] only): top outcome '01' -> qiskit
+
+1. Shot-noise variance (is the device sampling, or printing probabilities?)
+---------------------------------------------------------------------------
+  Over 17 jobs with random outcomes: chi2 = 690.7 on 37 dof (an honest sampler gives ~37; real noise pushes it higher). P(chi2 this small) = 1
+  Jobs whose counts equal N x ideal probability to within 1 count: 0/17
+  Identical job run 3 times: counts [[1, 97, 2], [1, 98, 1], [2, 97, 1]]; homogeneity chi2 = 1.01 on 4 dof
+
+2. CHSH Bell test (non-Clifford measurement angles)
+---------------------------------------------------
+  Q1_chsh_a0_b45       E = -0.080 +/- 0.100  (ideal +0.707)
+  Q1_chsh_a0_bm45      E = -0.020 +/- 0.100  (ideal +0.707)
+  Q1_chsh_a90_b45      E = +0.020 +/- 0.100  (ideal +0.707)
+  Q1_chsh_a90_bm45     E = -0.040 +/- 0.100  (ideal -0.707)
+  |S| = 0.040 +/- 0.200   (classical limit 2, quantum max 2.828)
+  !! [HIGH] CHSH |S| = 0.04 is below the classical limit of 2. No entanglement between the two qubits is demonstrated.
+
+3. Do the Pauli and CHSH results describe the SAME quantum state?
+-----------------------------------------------------------------
+  <XX> = -0.140 +/- 0.099
+  <ZZ> = -0.020 +/- 0.100
+  <XZ> = +0.100 +/- 0.099
+  <ZX> = -0.200 +/- 0.098
+  <YY> = -0.040 +/- 0.100
+  Bell-state fidelity from Paulis = 0.220 +/- 0.043  (> 0.5 means entangled)
+  Q1_chsh_a0_b45       measured -0.080, predicted from Pauli data -0.156  (z = +0.5)
+  Q1_chsh_a0_bm45      measured -0.020, predicted from Pauli data +0.127  (z = -1.0)
+  Q1_chsh_a90_b45      measured +0.020, predicted from Pauli data -0.028  (z = +0.3)
+  Q1_chsh_a90_bm45     measured -0.040, predicted from Pauli data +0.170  (z = -1.5)
+  CHSH predicted from Pauli data |S| = 0.226 vs measured 0.040
+
+4. Controlled-phase interference at non-Clifford angles
+-------------------------------------------------------
+  Q3_cphase_1pi4     P(00) = 0.830, ideal 0.890 (z = -1.9)
+  Q3_cphase_2pi4     P(00) = 0.610, ideal 0.625 (z = -0.3)
+  Q3_cphase_3pi4     P(00) = 0.310, ideal 0.360 (z = -1.0)
+
+5. VQE: H2 energy measured term by term
+---------------------------------------
+  Exact ground energy of this Hamiltonian: -1.857275 Ha
+  theta=3.365: E = -1.8101 +/- 0.0224 Ha, ideal -1.8573 (error +47.1 mHa = +29.57 kcal/mol)
+  -> distance from exact ground energy: +47.13 mHa (chemical accuracy is 1.6 mHa; at 100 shots the statistical error alone is 22.4 mHa)
+  theta=1.571: E = -1.0349 +/- 0.0625 Ha, ideal -0.8602 (error -174.7 mHa = -109.64 kcal/mol)
+  theta=2.468: E = -1.6823 +/- 0.0371 Ha, ideal -1.5503 (error -132.1 mHa = -82.87 kcal/mol)
+  theta=pi/2 (maximally entangled): q[0] alone has Bloch vector length 0.201 (ideal 0.00: a qubit that is entangled with another looks completely random on its own)
+  Two-qubit fidelity with (|01>+|10>)/sqrt2 = 0.205 (> 0.5 means entangled)
+  !! [HIGH] VQE ansatz fidelity 0.21 < 0.5: the ansatz state is not entangled.
+
+VERDICT
+-------
+Signs results are computed, not measured: 0
+Signs there is no real two-qubit entanglement: 2
+   - [HIGH] CHSH |S| = 0.04 is below the classical limit of 2. No entanglement between the two qubits is demonstrated.
+   - [HIGH] VQE ansatz fidelity 0.21 < 0.5: the ansatz state is not entangled.
+Signs non-Clifford (arbitrary-angle) operations are not real: 0
+VQE physics violations: 0
+Basic function: 0
+Data integrity: 0
+
+(22 results, 0 not run; bit order qiskit.)
