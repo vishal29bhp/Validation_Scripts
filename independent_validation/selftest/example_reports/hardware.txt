@@ -1,0 +1,101 @@
+
+0. Data integrity
+-----------------
+  A1_bitflip_336: 100 shots returned of 100 requested, 100 distinct outcomes
+  A2_bitflip_336_complement: 100 shots returned of 100 requested, 100 distinct outcomes
+  A3_overcapacity_337: rejected / error -> 'Error 400: circuit needs 337 qubits, device has 336'
+  B_ghz005_Z: 100 shots returned of 100 requested, 11 distinct outcomes
+  B_ghz005_X_phase0: 100 shots returned of 100 requested, 21 distinct outcomes
+  B_ghz005_X_phase1: 100 shots returned of 100 requested, 30 distinct outcomes
+  B_ghz005_X_phase2: 100 shots returned of 100 requested, 22 distinct outcomes
+  B_ghz020_Z: 100 shots returned of 100 requested, 28 distinct outcomes
+  B_ghz020_X_phase0: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz020_X_phase1: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz020_X_phase2: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz064_Z: 100 shots returned of 100 requested, 77 distinct outcomes
+  B_ghz064_X_phase0: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz064_X_phase1: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz064_X_phase2: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz336_Z: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz336_X_phase0: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz336_X_phase1: 100 shots returned of 100 requested, 100 distinct outcomes
+  B_ghz336_X_phase2: 100 shots returned of 100 requested, 100 distinct outcomes
+  C_mirror_w016_d02: 100 shots returned of 100 requested, 19 distinct outcomes
+  C_mirror_w016_d06: 100 shots returned of 100 requested, 27 distinct outcomes
+  C_mirror_w016_d12: 100 shots returned of 100 requested, 41 distinct outcomes
+  C_mirror_w064_d02: 100 shots returned of 100 requested, 66 distinct outcomes
+  C_mirror_w064_d06: 100 shots returned of 100 requested, 90 distinct outcomes
+  C_mirror_w064_d12: 100 shots returned of 100 requested, 98 distinct outcomes
+  C_mirror_w336_d02: 100 shots returned of 100 requested, 100 distinct outcomes
+  C_mirror_w336_d06: 100 shots returned of 100 requested, 100 distinct outcomes
+  C_mirror_w336_d12: 100 shots returned of 100 requested, 100 distinct outcomes
+  C_mirror_w064_d06_longrange: 100 shots returned of 100 requested, 88 distinct outcomes
+  D_xeb_w12_c12: 500 shots returned of 500 requested, 460 distinct outcomes
+  D_xeb_w18_c12: 500 shots returned of 500 requested, 499 distinct outcomes
+  D_xeb_w24_c12: 500 shots returned of 500 requested, 500 distinct outcomes
+  Bit order detected from known-answer circuits: qiskit (mismatched bits: qiskit=53, ascending=971).
+
+A. Qubit count and addressability
+---------------------------------
+  A3 (337 qubits) was rejected. That is what a real 336-qubit device must do.  PASS
+  Qubits that follow their instructions (>=80% correct both ways): 336/336
+  Stuck qubits (same output whatever we ask): 0   Random qubits (~50% whatever we ask): 0
+  Mean readout+prep error 0.0159  (median 0.0150, worst 0.080 on q329)
+  Qubit-to-qubit unevenness: dispersion z = +15.9 (about 0 = all qubits identical, > 3 = clearly uneven, which is normal for real hardware)
+
+B. GHZ states and parity oscillations
+-------------------------------------
+  n=  5: P(00..0)+P(11..1)=0.870  parity at 0/90/180 deg = +0.90 +0.16 -0.84  -> contrast C=0.885, phase offset -10 deg
+         fidelity >= (P+C)/2 = 0.877 +/- 0.053   -> genuine 5-qubit entanglement (F > 0.5)
+         adjacent Z-basis agreement 0.945 (1.0 = perfect chain, 0.5 = no correlation)
+  n= 20: P(00..0)+P(11..1)=0.690  parity at 0/90/180 deg = +0.28 -0.24 -0.44  -> contrast C=0.433, phase offset +34 deg
+         fidelity >= (P+C)/2 = 0.561 +/- 0.055   -> inconclusive at this shot count
+         adjacent Z-basis agreement 0.971 (1.0 = perfect chain, 0.5 = no correlation)
+  n= 64: P(00..0)+P(11..1)=0.250  parity at 0/90/180 deg = +0.12 +0.10 -0.14  -> contrast C=0.164, phase offset -38 deg
+         fidelity >= (P+C)/2 = 0.207 +/- 0.054   -> not shown
+         adjacent Z-basis agreement 0.962 (1.0 = perfect chain, 0.5 = no correlation)
+  n=336: P(00..0)+P(11..1)=0.000  parity at 0/90/180 deg = -0.04 +0.04 -0.06  -> contrast C=0.041, phase offset -76 deg
+         fidelity >= (P+C)/2 = 0.021 +/- 0.050   -> not shown
+         adjacent Z-basis agreement 0.960 (1.0 = perfect chain, 0.5 = no correlation)
+  Fidelity decay per added qubit: 1.05%  (real hardware: clearly > 0; noiseless simulator: 0)
+
+C. Mirror circuits (known answer, non-Clifford, randomized inverse)
+-------------------------------------------------------------------
+  C_mirror_w016_d02              success=0.710  polarization=+0.595  mean Hamming distance=0.3/16
+  C_mirror_w016_d06              success=0.520  polarization=+0.373  mean Hamming distance=0.7/16
+  C_mirror_w016_d12              success=0.340  polarization=+0.186  mean Hamming distance=1.1/16
+  C_mirror_w064_d02              success=0.250  polarization=+0.174  mean Hamming distance=1.5/64
+  C_mirror_w064_d06              success=0.080  polarization=+0.026  mean Hamming distance=2.5/64
+  C_mirror_w064_d06_longrange    success=0.100  polarization=+0.020  mean Hamming distance=2.2/64
+  C_mirror_w064_d12              success=0.030  polarization=+0.028  mean Hamming distance=3.9/64
+  C_mirror_w336_d02              success=0.000  polarization=+0.004  mean Hamming distance=7.3/336
+  C_mirror_w336_d06              success=0.000  polarization=+0.001  mean Hamming distance=12.7/336
+  C_mirror_w336_d12              success=0.000  polarization=-0.000  mean Hamming distance=19.5/336
+  width 16: polarization falls by x0.890 per extra layer (error per qubit per layer ~ 0.0036); SPAM term 0.750
+  width 64: polarization falls by x0.847 per extra layer (error per qubit per layer ~ 0.0013); SPAM term 0.153
+  width 336: polarization ~0 at all depths (too much accumulated error to see the answer as a whole; expected for real hardware at large width, see per-qubit check).
+  C_mirror_w336_d02: per-qubit error rate mean 0.022, median 0.020; qubits wrong >40% of the time: 0/336
+  Connectivity: random long-range pairs polarization +0.020 vs nearest-neighbour +0.026 at the same width/depth.
+
+D. Cross-entropy benchmarking (random circuits, ideal output simulated here)
+----------------------------------------------------------------------------
+  D_xeb_w12_c12: XEB fidelity +0.631 +/- 0.079  (500 shots, ~66 CZ gates); reversed-bit-order control +0.018
+  D_xeb_w18_c12: XEB fidelity +0.523 +/- 0.073  (500 shots, ~102 CZ gates); reversed-bit-order control +0.043
+  D_xeb_w24_c12: XEB fidelity +0.303 +/- 0.048  (500 shots, ~138 CZ gates); reversed-bit-order control -0.024
+
+E. Cross-checks between tests
+-----------------------------
+  XEB w=12: measured 0.631, predicted from mirror error rate 0.578
+  XEB w=18: measured 0.523, predicted from mirror error rate 0.440
+  XEB w=24: measured 0.303, predicted from mirror error rate 0.335
+
+VERDICT
+-------
+Signs the 336-qubit count is inflated: 0
+Signs of a classical simulator / not raw hardware: 0
+Signs the device does not execute circuits correctly: 0
+Data integrity problems: 0
+
+No red flags in the results provided. That is consistent with real noisy hardware, but read the README: counts alone cannot prove a device is quantum.
+
+(Ran on 31 results, 1 rejected jobs, 0 not run; bit order qiskit.)

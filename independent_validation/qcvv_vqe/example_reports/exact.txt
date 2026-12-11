@@ -1,0 +1,65 @@
+
+0. Data
+-------
+  22 results loaded, 0 not run yet.
+  Bit order from K0 (x on q[0] only): top outcome '01' -> qiskit
+
+1. Shot-noise variance (is the device sampling, or printing probabilities?)
+---------------------------------------------------------------------------
+  Over 17 jobs with random outcomes: chi2 = 0.3 on 37 dof (an honest sampler gives ~37; real noise pushes it higher). P(chi2 this small) = 0
+  Jobs whose counts equal N x ideal probability to within 1 count: 17/17
+  !! [HIGH] The counts fluctuate LESS than random sampling allows. Real measurements, and even a sampling simulator, show shot noise of about sqrt(N p (1-p)). Counts this close to the exact probabilities are computed, not measured.
+  Identical job run 3 times: counts [[1, 99], [1, 99], [1, 99]]; homogeneity chi2 = 0.00 on 2 dof
+  !! [HIGH] Repeated identical jobs returned exactly the same counts. Independent quantum measurements cannot do that at 100 shots.
+
+2. CHSH Bell test (non-Clifford measurement angles)
+---------------------------------------------------
+  Q1_chsh_a0_b45       E = +0.720 +/- 0.069  (ideal +0.707)
+  Q1_chsh_a0_bm45      E = +0.720 +/- 0.069  (ideal +0.707)
+  Q1_chsh_a90_b45      E = +0.720 +/- 0.069  (ideal +0.707)
+  Q1_chsh_a90_bm45     E = -0.720 +/- 0.069  (ideal -0.707)
+  |S| = 2.880 +/- 0.139   (classical limit 2, quantum max 2.828)
+  -> Bell violation: the two qubits are genuinely entangled.  PASS
+
+3. Do the Pauli and CHSH results describe the SAME quantum state?
+-----------------------------------------------------------------
+  <XX> = +1.000 +/- 0.001
+  <ZZ> = +1.000 +/- 0.001
+  <XZ> = +0.000 +/- 0.100
+  <ZX> = +0.000 +/- 0.100
+  <YY> = -1.000 +/- 0.001
+  Bell-state fidelity from Paulis = 1.000 +/- 0.000  (> 0.5 means entangled)
+  Q1_chsh_a0_b45       measured +0.720, predicted from Pauli data +0.707  (z = +0.1)
+  Q1_chsh_a0_bm45      measured +0.720, predicted from Pauli data +0.707  (z = +0.1)
+  Q1_chsh_a90_b45      measured +0.720, predicted from Pauli data +0.707  (z = +0.1)
+  Q1_chsh_a90_bm45     measured -0.720, predicted from Pauli data -0.707  (z = -0.1)
+  CHSH predicted from Pauli data |S| = 2.828 vs measured 2.880
+
+4. Controlled-phase interference at non-Clifford angles
+-------------------------------------------------------
+  Q3_cphase_1pi4     P(00) = 0.881, ideal 0.890 (z = -0.3)
+  Q3_cphase_2pi4     P(00) = 0.636, ideal 0.625 (z = +0.2)
+  Q3_cphase_3pi4     P(00) = 0.364, ideal 0.360 (z = +0.1)
+
+5. VQE: H2 energy measured term by term
+---------------------------------------
+  Exact ground energy of this Hamiltonian: -1.857275 Ha
+  theta=3.365: E = -1.8645 +/- 0.0237 Ha, ideal -1.8573 (error -7.2 mHa = -4.52 kcal/mol)
+  -> distance from exact ground energy: -7.20 mHa (chemical accuracy is 1.6 mHa; at 100 shots the statistical error alone is 23.7 mHa)
+  theta=1.571: E = -0.8602 +/- 0.0796 Ha, ideal -0.8602 (error -0.0 mHa = -0.00 kcal/mol)
+  theta=2.468: E = -1.5461 +/- 0.0517 Ha, ideal -1.5503 (error +4.2 mHa = +2.65 kcal/mol)
+  theta=pi/2 (maximally entangled): q[0] alone has Bloch vector length 0.000 (ideal 0.00: a qubit that is entangled with another looks completely random on its own)
+  Two-qubit fidelity with (|01>+|10>)/sqrt2 = 1.000 (> 0.5 means entangled)
+
+VERDICT
+-------
+Signs results are computed, not measured: 2
+   - [HIGH] The counts fluctuate LESS than random sampling allows. Real measurements, and even a sampling simulator, show shot noise of about sqrt(N p (1-p)). Counts this close to the exact probabilities are computed, not measured.
+   - [HIGH] Repeated identical jobs returned exactly the same counts. Independent quantum measurements cannot do that at 100 shots.
+Signs there is no real two-qubit entanglement: 0
+Signs non-Clifford (arbitrary-angle) operations are not real: 0
+VQE physics violations: 0
+Basic function: 0
+Data integrity: 0
+
+(22 results, 0 not run; bit order qiskit.)

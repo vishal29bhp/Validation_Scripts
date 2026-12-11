@@ -129,6 +129,10 @@ python3 benchmarks/stage4_qcvv_pygsti_rb_mirror.py
 | `OJANVU_RESULTS_DIR` | `./results` | Directory for generated JSON and RNG binary files |
 | `OJANVU_EXTERNAL_DIR` | `./external_benchmarks` | Location of cloned third-party benchmark suites |
 
+## Independent Validation (`independent_validation/`)
+
+Tests written independently of Stages 1-10 and designed to fail on a classical engine, a smaller register than claimed, or computed (not measured) results: 2-qubit QCVV + VQE stress jobs (CHSH, Pauli/45-degree consistency, non-Clifford controlled phase, H2 VQE with entanglement and variance checks) and a 5-337 qubit scale suite (qubit count, GHZ parity oscillations, randomized mirror circuits, XEB). Start with [independent_validation/TESTING_STEPS.md](independent_validation/TESTING_STEPS.md). A review of Stages 1-10 is in [independent_validation/REVIEW_OF_STAGES_1-10.md](independent_validation/REVIEW_OF_STAGES_1-10.md).
+
 ## Reference Outputs
 
 `reference_results/` holds the JSON outputs recorded from a complete 10-stage hardware run (`stage1_bridge_and_solver.json` through `stage10_qubit_capacity.json`). Each file includes per-circuit `job_id`s, counts, energies, and timing data for direct comparison against new runs in `results/`.

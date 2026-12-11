@@ -7,3 +7,5 @@ __pycache__/
 standard_gst_checkpoints/
 .env
 .DS_Store
+independent_validation/results/
+independent_validation/qcvv_vqe/results/
